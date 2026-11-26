@@ -1,0 +1,567 @@
+:root {
+  --brand: #059669;
+  --brand-strong: #047857;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --ink-faint: #94a3b8;
+  --paper: #f8fafc;
+  --paper-raised: #ffffff;
+  --line: rgba(15, 23, 42, 0.12);
+  --success: #059669;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --font: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --shell-sidebar: 16rem;
+  --content-max: none;
+  --type-body: 1rem;
+  --type-title: clamp(1.75rem, 2vw, 2.25rem);
+  --type-section: 1.25rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  min-height: 100%;
+  font-size: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  min-width: 100%;
+  width: 100%;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(5, 150, 105, 0.12), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(37, 99, 235, 0.08), transparent 50%),
+    var(--paper);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+/* App shell: phone = stacked; desktop = real sidebar (not a stretched phone column) */
+.shell {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  background: rgba(248, 250, 252, 0.92);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.shell-side {
+  display: none;
+}
+
+.shell-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.shell-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shell-main {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-5) var(--space-4) var(--space-12);
+}
+
+.shell-footer {
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+/* Body fills the shell column — no centered phone-width strip */
+.page {
+  width: 100%;
+  max-width: none;
+  display: grid;
+  gap: var(--space-6);
+}
+
+.page-narrow {
+  width: 100%;
+  max-width: 40rem;
+}
+
+.page-wide {
+  width: 100%;
+  max-width: none;
+}
+
+.page-title {
+  margin: 0;
+  font-size: var(--type-title);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.page-lead {
+  margin: 0;
+  font-size: 1.0625rem;
+  color: var(--ink-muted);
+}
+
+.dashboard-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+}
+
+.shortcut-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.shortcut-tile {
+  min-height: 7rem;
+  display: grid;
+  align-content: end;
+  font-size: 1.125rem;
+}
+
+.manage-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+.manage-tools {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+@media (min-width: 1024px) {
+  .shell {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .shell-top {
+    display: none;
+  }
+
+  .shell-side {
+    display: flex;
+    flex-direction: column;
+    width: var(--shell-sidebar);
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    height: 100vh;
+    max-height: 100vh;
+    overflow-y: auto;
+    padding: var(--space-5) var(--space-3);
+    background: #0f172a;
+    color: #f8fafc;
+    border-right: 1px solid rgba(226, 232, 240, 0.1);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+  }
+
+  .shell-side::-webkit-scrollbar,
+  .shell-side .shell-nav::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .shell-side::-webkit-scrollbar-track,
+  .shell-side .shell-nav::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .shell-side::-webkit-scrollbar-thumb,
+  .shell-side .shell-nav::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35);
+    border-radius: 999px;
+  }
+
+  .shell-side::-webkit-scrollbar-thumb:hover,
+  .shell-side .shell-nav::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.55);
+  }
+
+  .shell-side .shell-nav {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+  }
+
+  .shell-side a {
+    color: #cbd5e1;
+  }
+
+  .shell-side a:hover {
+    color: #f8fafc;
+  }
+
+  .shell-side .side-brand {
+    padding: 0 var(--space-3) var(--space-5);
+  }
+
+  .shell-side .side-brand strong {
+    display: block;
+    font-size: 1rem;
+    color: #f8fafc;
+  }
+
+  .shell-side .side-brand span {
+    font-size: 0.75rem;
+    color: #94a3b8;
+  }
+
+  .shell-nav {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: var(--space-1);
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .shell-nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .shell-nav-group + .shell-nav-group {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid rgba(148, 163, 184, 0.22);
+  }
+
+  .shell-nav-heading {
+    margin: 0 0 var(--space-1);
+    padding: 0 var(--space-3);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #94a3b8;
+  }
+
+  .shell-nav a,
+  .shell-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 var(--space-3);
+    border-radius: 12px;
+    font-size: 0.9375rem;
+  }
+
+  .shell-nav a:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .shell-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    padding: var(--space-8) clamp(1.5rem, 3vw, 3rem) var(--space-12);
+  }
+
+  .shell-body {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .shortcut-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .shortcut-tile {
+    min-height: 8.5rem;
+    font-size: 1.2rem;
+  }
+
+  .manage-grid {
+    grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .manage-tools {
+    gap: var(--space-4);
+  }
+
+  .shell-footer-desktop {
+    flex-shrink: 0;
+    margin-top: auto;
+    padding: var(--space-4) var(--space-3) var(--space-2);
+    font-size: 0.7rem;
+    color: #64748b;
+  }
+
+  .shell-footer-desktop .shell-nav-link {
+    color: #cbd5e1;
+  }
+
+  .shell-footer-desktop .shell-nav-link:hover {
+    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  .shell-footer-desktop button {
+    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .shell-footer-desktop button:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .shell-footer-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .shell-footer-desktop {
+    display: none;
+  }
+}
+
+.marketing {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--space-12) clamp(1.25rem, 4vw, 4rem) 5rem;
+  display: grid;
+  gap: var(--space-8);
+}
+
+@keyframes maa-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* Dues receipt — screen + print */
+.receipt-sheet {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper, #fff);
+  color: var(--ink);
+}
+
+.receipt-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.receipt-eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.receipt-society {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.receipt-meta {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  text-align: right;
+}
+
+.receipt-meta span {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.receipt-meta strong {
+  font-weight: 600;
+}
+
+.receipt-id {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: 0.04em;
+}
+
+.receipt-amount-block {
+  margin: 1.25rem 0;
+  padding: 1.1rem 1rem;
+  border-radius: 12px;
+  background: rgba(5, 150, 105, 0.08);
+  text-align: center;
+}
+
+.receipt-amount-label {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.receipt-amount {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.receipt-amount-hint {
+  margin: 0.35rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.receipt-rows {
+  margin: 0;
+  display: grid;
+  gap: 0;
+}
+
+.receipt-rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.receipt-rows dt {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}
+
+.receipt-rows dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  font-size: 0.9375rem;
+}
+
+.receipt-foot {
+  margin-top: 1.25rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--line);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.receipt-foot p {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+@media print {
+  .no-print,
+  .shell-top,
+  .shell-side,
+  .shell-footer,
+  .shell-nav {
+    display: none !important;
+  }
+
+  .shell-main,
+  .shell-body,
+  .page {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  .receipt-sheet {
+    max-width: none;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .receipt-amount-block {
+    background: transparent !important;
+    border: 1px solid #ccc;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
